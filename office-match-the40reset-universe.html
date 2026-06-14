@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Match™ | The 40 Reset</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07090f;
+      --bg2:#0c111c;
+      --card:#111827;
+      --glass:rgba(14,20,32,.74);
+      --line:rgba(255,255,255,.12);
+      --text:#f7f1e7;
+      --muted:#b6ad9d;
+      --gold:#d8b86a;
+      --gold2:#f3d98b;
+      --cream:#fff3d6;
+      --brown:#7a5a27;
+      --green:#8ad7a2;
+      --shadow:0 22px 70px rgba(0,0,0,.56);
+      --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;}
+    body{min-height:100vh;display:flex;justify-content:center;}
+    .phone{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#080b12 0%,#0b101a 40%,#05070b 100%);position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+    .hero{position:relative;min-height:100vh;padding:22px 18px 28px;display:flex;flex-direction:column;justify-content:space-between;background:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat;}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.28),rgba(5,7,11,.72) 43%,rgba(5,7,11,.96) 100%),radial-gradient(circle at 50% 28%,rgba(216,184,106,.20),transparent 36%);}
+    .hero>*{position:relative;z-index:1}
+    .brand{display:flex;align-items:center;justify-content:space-between;font-weight:800;letter-spacing:.06em;font-size:12px;text-transform:uppercase;color:#fff1c7}
+    .pill{border:1px solid rgba(243,217,139,.35);background:rgba(0,0,0,.28);backdrop-filter:blur(12px);padding:8px 10px;border-radius:999px;color:var(--gold2);font-size:11px;font-weight:800}
+    .heroBox{margin-top:auto;padding-top:230px}
+    h1{font-size:48px;line-height:.92;margin:0 0 14px;letter-spacing:-.06em;font-weight:900;text-shadow:0 15px 45px rgba(0,0,0,.65)}
+    .tm{font-size:22px;color:var(--gold2)}
+    .subtitle{font-size:16px;line-height:1.45;color:#f6ead3;margin:0 0 18px;max-width:360px;text-shadow:0 8px 24px rgba(0,0,0,.65)}
+    .framework{background:rgba(7,9,15,.72);border:1px solid rgba(243,217,139,.22);backdrop-filter:blur(18px);border-radius:22px;padding:14px;box-shadow:var(--shadow);margin-bottom:16px}
+    .framework b{color:var(--gold2)}
+    .framework p{margin:0;font-size:12px;line-height:1.45;color:#d7ccb8}
+    .formula{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    .fitem{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px;font-size:11px;color:#e8dcc7}
+    .fitem strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:2px}
+    button{width:100%;border:0;border-radius:18px;padding:16px 18px;font-size:15px;font-weight:900;letter-spacing:.01em;color:#14100a;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 18px 42px rgba(216,184,106,.30);cursor:pointer}
+    button.secondary{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid rgba(255,255,255,.12);box-shadow:none}
+    .screen{display:none;min-height:100vh;padding:18px;background:radial-gradient(circle at top,rgba(216,184,106,.12),transparent 34%),linear-gradient(180deg,#090d15,#05070b)}
+    .screen.active{display:block}
+    .topbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}.back{width:auto;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--cream);box-shadow:none;border:1px solid rgba(255,255,255,.1)}
+    .smallTitle{font-size:12px;letter-spacing:.10em;text-transform:uppercase;color:var(--gold2);font-weight:900}.title{font-size:31px;line-height:1.02;letter-spacing:-.045em;font-weight:900;margin:4px 0 8px}.desc{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 18px}
+    .modeGrid{display:grid;gap:12px}.mode{border:1px solid rgba(243,217,139,.18);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border-radius:24px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.24);cursor:pointer;position:relative;overflow:hidden}.mode.selected{border-color:rgba(243,217,139,.72);box-shadow:0 0 0 2px rgba(243,217,139,.16)}.mode h3{margin:0 0 7px;font-size:19px}.mode p{margin:0;color:#cfc3ae;font-size:13px;line-height:1.45}.emoji{font-size:30px;margin-bottom:8px}.tag{position:absolute;top:14px;right:14px;color:#151009;background:var(--gold2);font-size:10px;font-weight:900;padding:6px 8px;border-radius:999px}
+    .card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(18px);margin-bottom:14px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;color:#eadfca;font-weight:800;margin-bottom:8px}.field .hint{font-size:12px;color:#a79d8d;margin-top:7px;line-height:1.4}input[type="date"]{width:100%;background:#090d15;border:1px solid rgba(243,217,139,.22);color:var(--cream);border-radius:16px;padding:15px;font-size:16px;outline:none}input:focus{border-color:var(--gold2)}.hidden{display:none!important}.note{font-size:11px;color:#988f82;line-height:1.45;margin-top:10px}.loading{display:none;text-align:center;padding-top:90px;min-height:100vh;background:url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat;position:relative}.loading::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.76),rgba(5,7,11,.96)),radial-gradient(circle at center,rgba(243,217,139,.22),transparent 36%)}.loading>*{position:relative;z-index:1}.orb{width:142px;height:142px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff7dd 0 8%,#f1d47c 18%,rgba(216,184,106,.5) 34%,rgba(13,17,27,.2) 62%,rgba(255,255,255,.08) 100%);box-shadow:0 0 60px rgba(216,184,106,.38),inset 0 0 24px rgba(255,255,255,.2);animation:pulse 1.8s infinite ease-in-out}.loadText{font-size:18px;font-weight:800;color:var(--cream);margin-bottom:18px}.bar{width:100%;height:10px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;animation:bar 3s forwards}@keyframes bar{to{width:100%}}@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 90px rgba(216,184,106,.55)}}
+    .resultHero{height:230px;border-radius:0 0 34px 34px;margin:-18px -18px 18px;background:center/cover no-repeat;position:relative;overflow:hidden}.resultHero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.05),rgba(5,7,11,.75) 70%,#090d15)}.scoreWrap{position:absolute;left:18px;right:18px;bottom:18px}.score{font-size:66px;letter-spacing:-.08em;font-weight:900;color:#fff3d6;text-shadow:0 12px 42px rgba(0,0,0,.75)}.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:900;margin-bottom:4px}.resultTitle{font-size:32px;line-height:1;letter-spacing:-.05em;font-weight:900;margin:0}.resultText{font-size:15px;color:#dfd3bd;line-height:1.55}.metric{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}.metric:last-child{border-bottom:0}.metric b{font-size:14px}.metric span{color:var(--gold2);font-weight:900}.share{background:linear-gradient(160deg,rgba(243,217,139,.16),rgba(255,255,255,.05));border:1px solid rgba(243,217,139,.22);border-radius:28px;padding:20px;text-align:center}.share h2{margin:4px 0 10px;font-size:27px;letter-spacing:-.05em}.share .big{font-size:48px;font-weight:900;color:var(--gold2);letter-spacing:-.08em}.footerBrand{text-align:center;color:#867d70;font-size:11px;margin:18px 0 4px}.ctaBox{background:#f8efd8;color:#16120b;border-radius:28px;padding:20px;margin-top:14px}.ctaBox h3{font-size:24px;line-height:1.05;letter-spacing:-.045em;margin:0 0 8px}.ctaBox p{font-size:13px;line-height:1.45;color:#4b412f;margin:0 0 14px}.ctaBox button{background:#0b0d12;color:#fff3d6;box-shadow:none}.universeIntro{font-size:13px;line-height:1.5;color:#4b412f;margin:0 0 14px}.universeGrid{display:grid;gap:9px;margin:12px 0 16px}.uitem{display:flex;gap:10px;align-items:flex-start;background:rgba(22,18,11,.06);border:1px solid rgba(22,18,11,.10);border-radius:16px;padding:11px}.uemoji{font-size:21px;line-height:1}.uitem b{display:block;font-size:13px;color:#17120b;margin-bottom:2px}.uitem span{display:block;font-size:11px;line-height:1.35;color:#5b503d}.disclaimer{font-size:11px;color:#8f8779;line-height:1.45;text-align:center;margin:16px 4px 0}
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <section class="hero" id="hero">
+      <div class="brand"><div>THE 40 RESET</div><div class="pill">BY DHIMAS GARENDI</div></div>
+      <div class="heroBox">
+        <h1>Office Match<span class="tm">™</span></h1>
+        <p class="subtitle">Cek seberapa selaras gaya kerja lo dengan perusahaan, boss, atau dua-duanya. Fun, personal, positif, dan tetap elegan.</p>
+        <div class="framework">
+          <p><b>Ini bukan ramalan.</b> Office Match™ adalah fun reflection yang mengubah tanggal penting menjadi angka inti 1–9, lalu membaca seberapa dekat ritme kerja lo dengan perusahaan atau boss.</p>
+          <div class="formula">
+            <div class="fitem"><strong>1–9</strong>Angka Inti</div>
+            <div class="fitem"><strong>Δ</strong>Selisih Ritme</div>
+            <div class="fitem"><strong>10%</strong>Minimum Match</div>
+            <div class="fitem"><strong>90%</strong>Maximum Match</div>
+          </div>
+        </div>
+        <button onclick="go('mode')">CEK OFFICE MATCH GUE →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="mode">
+      <div class="topbar"><button class="back" onclick="go('hero')">←</button><div><div class="smallTitle">Step 1</div><div class="title">Mau cek yang mana?</div></div></div>
+      <p class="desc">Pilih experience-nya. Semakin lengkap datanya, hasilnya makin terasa personal.</p>
+      <div class="modeGrid">
+        <div class="mode" data-mode="company" onclick="selectMode('company')"><div class="emoji">🏢</div><h3>Gue & Perusahaan</h3><p>Cek keselarasan lo dengan ritme dan fase pertumbuhan kantor.</p></div>
+        <div class="mode" data-mode="boss" onclick="selectMode('boss')"><div class="emoji">👔</div><h3>Gue & Boss</h3><p>Cek gaya kerja dan pola kolaborasi lo dengan atasan.</p></div>
+        <div class="mode selected" data-mode="both" onclick="selectMode('both')"><span class="tag">Best</span><div class="emoji">✨</div><h3>Dua-duanya</h3><p>Experience paling lengkap: perusahaan + boss alignment.</p></div>
+      </div>
+      <div style="height:16px"></div>
+      <button onclick="go('form')">LANJUT →</button>
+    </section>
+
+    <section class="screen" id="form">
+      <div class="topbar"><button class="back" onclick="go('mode')">←</button><div><div class="smallTitle">Step 2</div><div class="title">Masukkan tanggalnya</div></div></div>
+      <p class="desc">Tidak perlu nama kantor. Tidak perlu nama boss. Cukup tanggal untuk experience refleksi yang fun.</p>
+      <div class="card">
+        <div class="field">
+          <label>🎂 Tanggal lahir lo</label>
+          <input id="birth" type="date" />
+          <div class="hint">Untuk membaca ritme personal dan gaya kerja lo.</div>
+        </div>
+        <div class="field" id="companyField">
+          <label>🏢 Tanggal ulang tahun kantor</label>
+          <input id="company" type="date" />
+          <div class="hint">Tanggal berdiri / anniversary perusahaan. Kalau hanya tahu tahun, pilih 1 Januari tahun itu.</div>
+        </div>
+        <div class="field" id="bossField">
+          <label>👔 Tanggal lahir boss</label>
+          <input id="boss" type="date" />
+          <div class="hint">Opsional kalau tidak tahu. Experience tetap bisa jalan.</div>
+        </div>
+        <button onclick="calculate()">LIHAT HASILNYA →</button>
+        <div class="note">Office Match™ adalah fun analysis untuk refleksi dan hiburan. Bukan ramalan, bukan diagnosis psikologis, bukan penilaian kantor, dan bukan rekomendasi resign.</div>
+      </div>
+    </section>
+
+    <section class="loading" id="loading">
+      <div class="orb"></div>
+      <div class="loadText" id="loadText">Menganalisis ritme kerja...</div>
+      <div class="card" style="margin:0 18px;background:rgba(5,7,11,.72)"><div class="bar"><span></span></div></div>
+    </section>
+
+    <section class="screen" id="result">
+      <div class="resultHero" id="resultHero">
+        <div class="scoreWrap"><div class="label">Office Match Result</div><div class="score" id="score">86%</div><h2 class="resultTitle" id="rtype">Selaras</h2></div>
+      </div>
+      <div class="card">
+        <div class="label" id="scopeLabel">Lo & Perusahaan</div>
+        <p class="resultText" id="mainText"></p>
+      </div>
+      <div class="card">
+        <div class="metric"><b>🏢 Company Alignment</b><span id="mCompany">—</span></div>
+        <div class="metric"><b>👔 Boss Alignment</b><span id="mBoss">—</span></div>
+        <div class="metric"><b>🌱 Growth Potential</b><span id="mGrowth">Tinggi</span></div>
+        <div class="metric"><b>🧭 Reflection Signal</b><span id="mSignal">Bertumbuh</span></div>
+      </div>
+      <div class="share">
+        <div class="label">Share Card</div>
+        <h2 id="shareTitle">Office Match™</h2>
+        <div class="big" id="shareScore">86%</div>
+        <p class="resultText" id="shareLine">Karier bukan hanya soal bertahan. Tapi memahami di mana lo bisa bertumbuh.</p>
+        <button class="secondary" onclick="shareResult()">SALIN HASIL SHARE</button>
+      </div>
+      <div class="ctaBox">
+        <h3>Office Match™ cuma pintu masuk.</h3>
+        <p class="universeIntro">Kalau hasil ini bikin lo mikir, “Sebenernya gue lagi ada di fase apa sih dalam hidup dan karier gue?”, mungkin ini baru awal dari perjalanan lo.</p>
+        <div class="universeGrid">
+          <div class="uitem"><div class="uemoji">🧭</div><div><b>Tes Kesiapan Resign</b><span>Apakah lo benar-benar siap keluar, atau cuma sedang lelah?</span></div></div>
+          <div class="uitem"><div class="uemoji">💰</div><div><b>Finansial Siap Resign</b><span>Seberapa aman kondisi keuangan lo untuk mengambil keputusan besar?</span></div></div>
+          <div class="uitem"><div class="uemoji">🪞</div><div><b>Quiz Tipe Karyawan</b><span>Kenali pola kerja, kekuatan, dan blind spot yang mungkin belum lo sadari.</span></div></div>
+          <div class="uitem"><div class="uemoji">🤔</div><div><b>Sekarang Ngapain?</b><span>Panduan sederhana ketika lo stuck dan nggak tahu langkah berikutnya.</span></div></div>
+          <div class="uitem"><div class="uemoji">🏃‍♂️</div><div><b>Survive Your Boss</b><span>Game paling absurd dan paling relate tentang boss, deadline, dan tekanan kerja.</span></div></div>
+          <div class="uitem"><div class="uemoji">📄</div><div><b>Career Survival CV</b><span>Seberapa siap CV lo kalau suatu hari kesempatan baru datang?</span></div></div>
+        </div>
+        <p>The 40 Reset bukan tentang menyuruh lo resign. Ini tentang membantu lo memahami situasi, melihat pilihan yang mungkin belum pernah lo pikirkan sebelumnya, dan menemukan langkah yang paling tepat untuk diri lo.</p>
+        <button onclick="location.href='https://lynk.id/the_40_reset'">EXPLORE THE 40 RESET UNIVERSE →</button>
+      </div>
+      <div class="disclaimer">Office Match™ dibuat untuk fun analysis dan refleksi diri. Tidak meramal masa depan, tidak menilai kualitas perusahaan/atasan, dan tidak menentukan keputusan karier seseorang.</div>
+      <div class="footerBrand">The 40 Reset by Dhimas Garendi</div>
+    </section>
+  </main>
+
+<script>
+let selectedMode='both';
+const screens=['hero','mode','form','result'];
+function go(id){document.querySelectorAll('.screen,.hero').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function selectMode(m){selectedMode=m;document.querySelectorAll('.mode').forEach(x=>x.classList.remove('selected'));document.querySelector(`[data-mode="${m}"]`).classList.add('selected');document.getElementById('companyField').classList.toggle('hidden',m==='boss');document.getElementById('bossField').classList.toggle('hidden',m==='company');}
+function sumDate(v){if(!v)return 0;return v.replaceAll('-','').split('').reduce((a,b)=>a+Number(b),0)}
+function reduceNum(n){while(n>9)n=String(n).split('').reduce((a,b)=>a+Number(b),0);return n||1}
+function clamp(n,min,max){return Math.max(min,Math.min(max,Math.round(n)))}
+function scoreFrom(a,b){
+  const ra=reduceNum(a), rb=reduceNum(b);
+  const diff=Math.abs(ra-rb); // 0 sampai 8
+  // Office Match™ Formula:
+  // Match % = 10 + ((8 - Selisih) / 8 * 80)
+  // 90% = ritme paling dekat, 10% = ritme paling jauh.
+  const raw = 10 + ((8 - diff) / 8 * 80);
+  return clamp(raw,10,90);
+}
+function calculate(){
+ const birth=sumDate(document.getElementById('birth').value);
+ const comp=sumDate(document.getElementById('company').value);
+ const boss=sumDate(document.getElementById('boss').value);
+ if(!birth){alert('Isi tanggal lahir lo dulu.');return}
+ if(selectedMode!=='boss'&&!comp){alert('Isi tanggal ulang tahun kantor dulu.');return}
+ if(selectedMode==='boss'&&!boss){alert('Isi tanggal lahir boss dulu. Kalau tidak tahu, pilih mode perusahaan.');return}
+ document.getElementById('form').classList.remove('active');document.getElementById('loading').style.display='block';
+ const lines=['Menganalisis ritme kerja...','Menganalisis ritme perusahaan...','Mengidentifikasi pola kolaborasi...','Menyusun reflection signal...'];let i=0;const t=setInterval(()=>{document.getElementById('loadText').textContent=lines[++i%lines.length]},720);
+ setTimeout(()=>{clearInterval(t);document.getElementById('loading').style.display='none';showResult(birth,comp,boss)},3100)
+}
+function band(score){
+ if(score>=80) return 'Naturally Aligned';
+ if(score>=60) return 'Strong Match';
+ if(score>=40) return 'Balanced Match';
+ if(score>=20) return 'Adjustment Match';
+ return 'Different Rhythm';
+}
+function resultCopy(type, scope){
+ const copies={
+  'Naturally Aligned':{
+   text:'Ritme kerjanya terasa paling dekat. Biasanya komunikasi, ekspektasi, dan cara membaca situasi lebih mudah ketemu. Bukan berarti tanpa tantangan, tapi fondasinya cukup selaras.',
+   img:'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85',
+   growth:'Sangat Tinggi'
+  },
+  'Strong Match':{
+   text:'Ritme kerja kalian masih cukup cocok. Akan ada gesekan kecil, tapi secara umum cara kerja dan ekspektasinya masih bisa saling mendukung.',
+   img:'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85',
+   growth:'Tinggi'
+  },
+  'Balanced Match':{
+   text:'Hasilnya ada di tengah. Ada bagian yang terasa nyambung, ada juga bagian yang butuh adaptasi lebih banyak. Ini tipe match yang akan terasa lebih baik kalau ekspektasi dibuat jelas.',
+   img:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=85',
+   growth:'Stabil'
+  },
+  'Adjustment Match':{
+   text:'Ritme kerjanya cukup berbeda. Bukan tanda buruk, tapi sinyal bahwa butuh usaha ekstra supaya komunikasi, ekspektasi, dan energi kerja bisa lebih selaras.',
+   img:'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85',
+   growth:'Perlu Adaptasi'
+  },
+  'Different Rhythm':{
+   text:'Perbedaannya sangat terasa. Bukan berarti harus resign, tapi wajar kalau hubungan kerja ini terasa berat atau melelahkan. Ini sinyal untuk lebih sadar membaca situasi dan pilihan lo.',
+   img:'https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1200&q=85',
+   growth:'Perlu Diselaraskan'
+  }
+ };
+ return copies[type];
+}
+function showResult(birth,comp,boss){
+ let cScore = comp?scoreFrom(birth,comp):0;
+ let bScore = boss?scoreFrom(birth,boss):0;
+ let finalScore = selectedMode==='company'?cScore:selectedMode==='boss'?bScore:Math.round((cScore*0.52+bScore*0.48));
+ let type=band(finalScore);
+ let data=resultCopy(type, selectedMode);
+ document.getElementById('resultHero').style.backgroundImage=`url('${data.img}')`;
+ document.getElementById('score').textContent=finalScore+'%';
+ document.getElementById('rtype').textContent=type;
+ document.getElementById('mainText').textContent=data.text;
+ document.getElementById('scopeLabel').textContent=selectedMode==='company'?'Lo & Perusahaan':selectedMode==='boss'?'Lo & Boss':'Lo, Perusahaan & Boss';
+ document.getElementById('mCompany').textContent=selectedMode==='boss'?'Tidak dicek':cScore+'%';
+ document.getElementById('mBoss').textContent=selectedMode==='company'?'Tidak dicek':(bScore?bScore+'%':'Opsional');
+ document.getElementById('mGrowth').textContent=data.growth;
+ document.getElementById('mSignal').textContent=type;
+ document.getElementById('shareScore').textContent=finalScore+'%';
+ document.getElementById('shareTitle').textContent=type;
+ document.getElementById('shareLine').textContent='Office Match™ by The 40 Reset — fun analysis, zero judgment.';
+ go('result');
+}
+function shareResult(){
+ const txt=`Office Match™ Result\n${document.getElementById('shareTitle').textContent} — ${document.getElementById('shareScore').textContent}\nThe 40 Reset by Dhimas Garendi`;
+ navigator.clipboard.writeText(txt).then(()=>alert('Hasil share sudah disalin.'));
+}
+selectMode('both');
+</script>
+</body>
+</html>
